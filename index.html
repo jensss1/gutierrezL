@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover Switzerland</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* NAVIGATION BAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0a2a43; /* Dark Alpine Blue */
+    padding:12px 50px;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo span{
+    background:white;
+    color:#0a2a43;
+    padding:4px 8px;
+    margin-right:8px;
+    border-radius:4px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    padding:8px 15px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#1e88e5; /* Lighter blue hover */
+    border-radius:5px;
+}
+
+/* ALL SECTIONS BACKGROUND */
+section{
+    padding:100px 50px 60px 50px;
+    min-height:100vh;
+    background: url("switzerland.jpeg") no-repeat center center/cover;
+    position:relative;
+    color:white;
+}
+
+/* Dark overlay for readability */
+section::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+    z-index:0;
+}
+
+section > *{
+    position:relative;
+    z-index:1;
+}
+
+/* HOME */
+#home{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+#home h1{
+    font-size:50px;
+}
+
+#home p{
+    font-size:20px;
+    margin-top:20px;
+}
+
+.motto{
+    margin-top:20px;
+    font-style:italic;
+    font-size:22px;
+}
+
+/* ABOUT */
+.about-box{
+    margin-bottom:30px;
+}
+
+.about-box h2{
+    margin-bottom:10px;
+    color:#4fc3f7;
+}
+
+/* DESTINATIONS */
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.description-box{
+    margin-top:30px;
+    padding:20px;
+    background:rgba(255,255,255,0.9);
+    color:black;
+    border-radius:10px;
+}
+
+/* ABOUT US */
+#aboutus{
+    text-align:center;
+}
+
+/* FOOTER */
+footer{
+    background:linear-gradient(to right, #0a2a43, #144d73);
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo"><span>✚</span>SWISS TRAVEL</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#destination">Destination</a></li>
+        <li><a href="#aboutus">About Us</a></li>
+    </ul>
+</nav>
+
+<section id="home">
+    <h1>Welcome to Switzerland</h1>
+    <p>Switzerland is a breathtaking country in Europe known for its majestic Alps, crystal-clear lakes, charming villages, and rich cultural heritage.</p>
+    <div class="motto">"Travel far, breathe the Alps, and discover paradise in every step."</div>
+    <footer>© 2026 Discover Switzerland | All Rights Reserved</footer>
+</section>
+
+<section id="about">
+    <div class="about-box">
+        <h2>Description</h2>
+        <p>Switzerland is a landlocked country in Central Europe known for its mountains, lakes, and high quality of life. It offers a blend of natural beauty and modern cities. The country is multilingual and culturally diverse.</p>
+    </div>
+
+    <div class="about-box">
+        <h2>Origin</h2>
+        <p>The name Switzerland comes from the canton of Schwyz. It began as a small confederation in 1291 formed for protection and unity. Over centuries, it expanded into a strong and independent nation.</p>
+    </div>
+
+    <div class="about-box">
+        <h2>History</h2>
+        <p>Switzerland has maintained neutrality in major global conflicts. It developed into a center of banking, diplomacy, and international organizations. Today it remains peaceful and prosperous.</p>
+    </div>
+
+    <footer>© 2026 Discover Switzerland | All Rights Reserved</footer>
+</section>
+
+<section id="destination">
+    <h2>Top Tourist Destinations</h2>
+
+    <div class="gallery">
+        <img src="switzerland.jpeg" onclick="showDescription('place1')" alt="">
+        <img src="switzerland.jpeg" onclick="showDescription('place2')" alt="">
+        <img src="switzerland.jpeg" onclick="showDescription('place3')" alt="">
+        <img src="switzerland.jpeg" onclick="showDescription('place4')" alt="">
+        <img src="switzerland.jpeg" onclick="showDescription('place5')" alt="">
+    </div>
+
+    <div class="description-box" id="placeDescription">
+        Click an image to see details.
+    </div>
+
+    <footer>© 2026 Discover Switzerland | All Rights Reserved</footer>
+</section>
+
+<section id="aboutus">
+    <h2>About Us</h2>
+    <p>We are passionate about sharing Switzerland’s beauty with the world. Our mission is to inspire travel and exploration. Discover breathtaking landscapes and unforgettable experiences with us.</p>
+    <footer>© 2026 Discover Switzerland | All Rights Reserved</footer>
+</section>
+
+<script>
+function showDescription(place){
+    const box = document.getElementById("placeDescription");
+
+    if(place === "place1"){
+        box.innerHTML = "<h3>Swiss Alps</h3><p>Experience hiking, skiing, and breathtaking mountain views in the world-famous Swiss Alps.</p>";
+    }
+    else if(place === "place2"){
+        box.innerHTML = "<h3>Lake Views</h3><p>Enjoy peaceful boat rides and relaxing scenery by Switzerland’s crystal-clear lakes.</p>";
+    }
+    else if(place === "place3"){
+        box.innerHTML = "<h3>Mountain Villages</h3><p>Discover charming villages surrounded by stunning landscapes.</p>";
+    }
+    else if(place === "place4"){
+        box.innerHTML = "<h3>Nature Trails</h3><p>Explore scenic trails perfect for walking and photography.</p>";
+    }
+    else if(place === "place5"){
+        box.innerHTML = "<h3>Panoramic Views</h3><p>Capture unforgettable panoramic views of mountains and lakes.</p>";
+    }
+}
+</script>
+
+</body>
+</html>
